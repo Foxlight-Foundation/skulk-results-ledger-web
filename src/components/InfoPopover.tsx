@@ -26,12 +26,10 @@ const Trigger = styled.button`
   height: 18px;
   padding: 0;
   border-radius: 50%;
-  /* Brighter than the faint border2/text3 defaults: the resting icon washed
-   * out against the starfield on the deployed site. */
-  border: 1px solid rgba(240, 237, 232, 0.24);
-  background: transparent;
-  color: ${({ theme }) => theme.colors.text2};
-  font-family: ${({ theme }) => theme.typography.fontFamily.mono};
+  border: 1px solid ${({ theme }) => theme.colors.secondaryBorder};
+  background: ${({ theme }) => theme.colors.secondarySurface};
+  color: ${({ theme }) => theme.colors.text1};
+  font-weight: 680;
   font-size: 11px;
   line-height: 1;
   transition: color 0.12s ease, border-color 0.12s ease;

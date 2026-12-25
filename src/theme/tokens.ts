@@ -6,6 +6,19 @@
  */
 
 export const spacing = {
+  actionGap: '12px',
+  actionPadding: '13px 25px',
+  actionMobile: '12px 18px',
+  actionCompact: '9px 20px',
+  toolbarActionMobile: '7px 12px',
+  toolbarGap: '14px',
+  toolbarPadding: '0 12px 0 16px',
+  toolbarMobileGap: '6px',
+  toolbarMobilePadding: '0 10px',
+  brandGap: '5px',
+  navLinkPadding: '6px 12px',
+  heroTitleMargin: '21px auto',
+  heroLeadMargin: '0 auto 29px',
   none: '0',
   xs: '0.25rem',
   sm: '0.5rem',
@@ -30,7 +43,7 @@ export const radii = {
 export const typography = {
   fontFamily: {
     display: '"DM Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
-    body: '"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
+    body: '"DM Sans", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif',
     mono: '"Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace',
   },
   fontSize: {
@@ -43,7 +56,7 @@ export const typography = {
     xl: '1.25rem',
     navBrand: '1.125rem',
     sectionH: 'clamp(1.9rem, 3.6vw, 2.9rem)',
-    hero: 'clamp(2.6rem, 6vw, 4.4rem)',
+    hero: 'clamp(52px, 6.25vw, 94px)',
   },
   fontWeight: {
     regular: 400,

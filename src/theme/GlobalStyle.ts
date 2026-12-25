@@ -13,6 +13,25 @@ const starrySkyUrl = `${import.meta.env.BASE_URL}starry_bg.webp`;
  * text-shadow treatment that lets type sit on the sky.
  */
 export const GlobalStyle = createGlobalStyle`
+  @font-face {
+    font-family: "DM Sans";
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('${import.meta.env.BASE_URL}fonts/dm-sans.woff2') format("woff2");
+  }
+  @font-face {
+    font-family: "Inter";
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('${import.meta.env.BASE_URL}fonts/inter.woff2') format("woff2");
+  }
+  @font-face {
+    font-family: "Geist Mono";
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('${import.meta.env.BASE_URL}fonts/geist-mono.woff2') format("woff2");
+  }
+
   *, *::before, *::after { box-sizing: border-box; }
 
   html, body, #root { height: 100%; }
@@ -44,9 +63,9 @@ export const GlobalStyle = createGlobalStyle`
     inset: 0;
     z-index: -1;
     pointer-events: none;
-    background-image: url('${starrySkyUrl}');
+    background-image: ${({ theme }) => theme.colors.skyOverlay}, url('${starrySkyUrl}');
     background-size: cover;
-    background-position: center center;
+    background-position: center 75%;
     background-repeat: no-repeat;
   }
 
@@ -79,7 +98,9 @@ export const GlobalStyle = createGlobalStyle`
   h1, h2, h3, h4 {
     font-family: ${({ theme }) => theme.typography.fontFamily.display};
     color: ${({ theme }) => theme.colors.text1};
-    font-weight: ${({ theme }) => theme.typography.fontWeight.semibold};
+    font-weight: 730;
+    letter-spacing: -0.047em;
+    overflow-wrap: anywhere;
     margin: 0;
     line-height: ${({ theme }) => theme.typography.lineHeight.section};
     text-shadow: 0 2px 24px rgba(4, 6, 16, 0.9);
@@ -91,7 +112,9 @@ export const GlobalStyle = createGlobalStyle`
 
   a { color: inherit; text-decoration: none; }
 
-  button { font-family: inherit; }
+  button, select, input { font-family: inherit; }
+  :focus-visible { outline: 3px solid ${({ theme }) => theme.colors.actionFocus}; outline-offset: 3px; }
+  body:has(dialog[open]) { overflow: hidden; }
 
   code, pre, kbd {
     font-family: ${({ theme }) => theme.typography.fontFamily.mono};

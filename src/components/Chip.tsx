@@ -33,7 +33,9 @@ export const Chip = styled.span<{ $tone?: Tone }>`
   letter-spacing: 0.3px;
   padding: 3px 9px;
   border-radius: ${({ theme }) => theme.radii.pill};
-  white-space: nowrap;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
   ${({ $tone }) => toneStyles($tone ?? 'neutral')};
 `;
 

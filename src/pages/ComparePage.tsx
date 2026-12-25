@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import styled from 'styled-components';
+import { Chip } from '../components/Chip';
 
 import { DeltaBars } from '../components/charts/DeltaBars';
 import { Eyebrow, Muted, Page, Panel, Row } from '../components/primitives';
@@ -31,6 +32,7 @@ const Pickers = styled.div`
 `;
 
 const PickerCard = styled(Panel)`
+  min-width: 0;
   padding: ${({ theme }) => theme.spacing.md};
 `;
 
@@ -187,7 +189,7 @@ export function ComparePage() {
       </Pickers>
 
       {!bothChosen ? (
-        <Panel style={{ padding: 32, textAlign: 'center', color: '#8a8680' }}>
+        <Panel style={{ padding: 32, textAlign: 'center', color: '#a5b0c9' }}>
           Choose a baseline and a candidate to compare.
         </Panel>
       ) : baseline.loading || candidate.loading ? (
@@ -198,20 +200,7 @@ export function ComparePage() {
             <Row $gap="8px" $wrap style={{ marginBottom: 16 }}>
               <Muted>Not like-for-like:</Muted>
               {guards.map((g) => (
-                <span
-                  key={g}
-                  style={{
-                    fontFamily: 'monospace',
-                    fontSize: 11,
-                    color: '#FFB800',
-                    background: 'rgba(255,184,0,0.12)',
-                    border: '1px solid rgba(255,184,0,0.3)',
-                    borderRadius: 999,
-                    padding: '3px 9px',
-                  }}
-                >
-                  {g}
-                </span>
+                <Chip key={g} $tone="warn">{g}</Chip>
               ))}
             </Row>
           )}
