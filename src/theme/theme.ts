@@ -14,6 +14,20 @@ import { breakpoints, radii, spacing, typography, zIndex } from './tokens';
 export const theme = {
   mode: 'dark' as const,
   colors: {
+    actionSurface: 'linear-gradient(165deg, #ffb333, #ff9200)',
+    actionBorder: '#ffb849',
+    actionText: '#110c06',
+    actionFocus: '#65d3ff',
+    secondarySurface: '#0b101fe8',
+    secondaryBorder: '#ffffff55',
+    secondaryHover: '#ffba51',
+    navSurface: '#080d19dd',
+    navBorder: '#ffffff29',
+    navLink: '#e9edf5',
+    navActive: '#ffb800',
+    heroLead: '#e2e7ef',
+    heroHighlight: 'linear-gradient(178deg, #ffc359, #ff8b00 85%)',
+    skyOverlay: 'radial-gradient(ellipse at 50% 41%, #020715bf, transparent 71%)',
     // Night: page canvas
     night: '#060914',
     nightMid: '#080e1c',
@@ -23,17 +37,17 @@ export const theme = {
 
     // Moonlight: warm cream, never pure white
     moon: '#f0ede8',
-    moonDim: '#c8c4be',
+    moonDim: '#c1c8d6',
 
     // Text scale
-    text1: '#f0ede8',
-    text2: '#c8c4be',
-    text3: '#8a8680',
-    text4: '#5a5652',
+    text1: '#f8f8fc',
+    text2: '#bcc3d1',
+    text3: '#a5b0c9',
+    text4: '#9ba9c1',
 
     // Foxfire amber
-    amber: '#FF9500',
-    amberHi: '#FFB800',
+    amber: '#ffa01c',
+    amberHi: '#ffb143',
     amberLo: '#E06500',
     amberWash: 'rgba(255,149,0,0.14)',
     amberGhost: 'rgba(255,149,0,0.065)',
@@ -68,6 +82,8 @@ export const theme = {
     neutral: '#7f8aa3',
   },
   shadows: {
+    action: '0 0 26px #ff970023',
+    heroLead: '0 1px 12px #0009',
     card: '0 4px 40px rgba(0,0,0,0.60)',
     glowSm: '0 0 22px rgba(255,149,0,0.45)',
     glowMd: '0 0 40px rgba(255,185,0,0.50)',

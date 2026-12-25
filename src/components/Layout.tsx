@@ -1,16 +1,12 @@
-import { Link, NavLink, Outlet } from 'react-router-dom';
-
-import { TimeWindowControl } from './TimeWindowControl';
+import { useEffect, useRef } from 'react';
+import { Link, NavLink, Outlet, useMatch } from 'react-router-dom';
 import styled, { css, keyframes } from 'styled-components';
+
+import { compactAction, primaryAction } from '../theme/actions';
+import { TimeWindowControl } from './TimeWindowControl';
 import { FoxlightMark } from './FoxlightMark/FoxlightMark';
 
-/**
- * Site shell, ported 1:1 from foxlight.ai's Nav + Footer (FoxlightWeb) so the
- * benchmarks property reads as the same host: identical floating glass pill,
- * FoxlightMark brand that links BACK to foxlight.ai, identical footer. Only
- * the center links (ledger routes) and a small "Benchmarks" chip differ.
- */
-
+/** Shared Foxlight toolbar with ledger routes and a persistent time window. */
 const slideDown = keyframes`
   from { opacity: 0; transform: translateY(-14px); }
   to   { opacity: 1; transform: none; }
@@ -45,154 +41,120 @@ const Floater = styled.div`
 `;
 
 const Pill = styled.nav`
-  pointer-events: all;
+  pointer-events: auto;
   width: 100%;
-  max-width: 1100px;
+  max-width: 1180px;
   height: 52px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 20px 0 16px;
-  background: rgba(11, 17, 36, 0.65);
-  backdrop-filter: blur(24px) saturate(1.6) brightness(1.1);
-  -webkit-backdrop-filter: blur(24px) saturate(1.6) brightness(1.1);
-  border: 1px solid rgba(240, 237, 232, 0.1);
+  gap: ${({ theme }) => theme.spacing.toolbarGap};
+  padding: ${({ theme }) => theme.spacing.toolbarPadding};
+  background: ${({ theme }) => theme.colors.navSurface};
+  backdrop-filter: blur(24px) saturate(1.6);
+  -webkit-backdrop-filter: blur(24px) saturate(1.6);
+  border: 1px solid ${({ theme }) => theme.colors.navBorder};
   border-radius: ${({ theme }) => theme.radii.pill};
   box-shadow: ${({ theme }) => theme.shadows.nav};
-  transition:
-    background 0.3s ease,
-    box-shadow 0.3s ease;
-
-  &:hover {
-    background: rgba(11, 17, 36, 0.58);
-    box-shadow: ${({ theme }) => theme.shadows.navHover};
-  }
 
   @media (max-width: 768px) {
-    padding: 0 14px 0 12px;
+    gap: ${({ theme }) => theme.spacing.toolbarMobileGap};
+    padding: ${({ theme }) => theme.spacing.toolbarMobilePadding};
   }
 `;
 
 const BrandGroup = styled.div`
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-width: 0;
+  gap: ${({ theme }) => theme.spacing.brandGap};
+  white-space: nowrap;
+  letter-spacing: -0.04em;
 `;
 
-/* The brand crosses hosts: it points at foxlight.ai, exactly like the brand
-   on foxlight.ai points at its own root. Same mark, same type. */
 const Brand = styled.a`
   display: flex;
   align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  font-family: ${({ theme }) => theme.typography.fontFamily.display};
-  font-size: ${({ theme }) => theme.typography.fontSize.navBrand};
-  font-weight: ${({ theme }) => theme.typography.fontWeight.semibold};
+  gap: ${({ theme }) => theme.spacing.brandGap};
+  font-size: 17px;
+  font-weight: 700;
   color: ${({ theme }) => theme.colors.text1};
-  letter-spacing: ${({ theme }) => theme.typography.letterSpacing.brand};
-  white-space: nowrap;
 
-  &:visited,
-  &:hover {
-    color: ${({ theme }) => theme.colors.text1};
+  @media (max-width: 480px) {
+    font-size: 15px;
+    svg { height: 28px; width: auto; }
   }
 `;
 
-/* Section identity: a quiet mono chip so the pill still reads "one site". */
-const SectionChip = styled(NavLink)`
-  font-family: ${({ theme }) => theme.typography.fontFamily.mono};
-  font-size: 10px;
-  font-weight: ${({ theme }) => theme.typography.fontWeight.semibold};
-  letter-spacing: 0.7px;
-  text-transform: uppercase;
-  color: ${({ theme }) => theme.colors.text3};
-  border: 1px solid ${({ theme }) => theme.colors.border1};
-  border-radius: ${({ theme }) => theme.radii.pill};
-  padding: 3px 10px;
-  white-space: nowrap;
-  transition: color 0.18s ease, border-color 0.18s ease;
+const SectionLink = styled(NavLink)`
+  font-size: 16px;
+  color: ${({ theme }) => theme.colors.moonDim};
+  &:hover { color: ${({ theme }) => theme.colors.navActive}; }
 
-  &:hover {
-    color: ${({ theme }) => theme.colors.text1};
-    border-color: ${({ theme }) => theme.colors.border2};
-  }
-
-  @media (max-width: 480px) {
-    display: none;
-  }
+  @media (max-width: 480px) { display: none; }
 `;
 
 const Links = styled.div`
   display: flex;
   gap: 2px;
 
-  @media (max-width: 768px) {
-    display: none;
-  }
+  @media (max-width: 996px) { display: none; }
 `;
 
 const NavItem = styled(NavLink)`
-  font-family: ${({ theme }) => theme.typography.fontFamily.body};
+  display: block;
   font-size: 14px;
-  font-weight: ${({ theme }) => theme.typography.fontWeight.medium};
-  color: ${({ theme }) => theme.colors.text3};
-  text-decoration: none;
-  padding: 6px 12px;
+  font-weight: 520;
+  line-height: 1.68;
+  color: ${({ theme }) => theme.colors.navLink};
+  padding: ${({ theme }) => theme.spacing.navLinkPadding};
   border-radius: ${({ theme }) => theme.radii.sm};
   white-space: nowrap;
-  transition:
-    color 0.18s ease,
-    background 0.18s ease;
+  transition: color 0.18s ease, background 0.18s ease;
 
-  &:visited {
-    color: ${({ theme }) => theme.colors.text3};
-  }
-
-  &:hover {
-    color: ${({ theme }) => theme.colors.text1};
+  &:hover, &:focus-visible, &.active {
+    color: ${({ theme }) => theme.colors.navActive};
     background: ${({ theme }) => theme.colors.border0};
   }
+  @media (max-width: 1130px) { padding-inline: 7px; }
+  @media (max-width: 996px) { padding: 12px; font-size: 16px; }
+`;
 
-  &.active {
-    color: ${({ theme }) => theme.colors.text1};
-    background: ${({ theme }) => theme.colors.border0};
+const NavCta = styled.a`
+  ${primaryAction}
+  ${compactAction}
+  white-space: nowrap;
+  @media (max-width: 480px) {
+    font-size: 12px;
+    padding: ${({ theme }) => theme.spacing.toolbarActionMobile};
   }
 `;
 
-/* Same recipe as foxlight.ai's nav CTA. */
-const NavCta = styled.a`
-  background: ${({ theme }) => theme.colors.amber};
-  color: ${({ theme }) => theme.colors.night};
-  font-family: ${({ theme }) => theme.typography.fontFamily.body};
-  font-size: 13px;
-  font-weight: ${({ theme }) => theme.typography.fontWeight.semibold};
-  padding: 7px 18px;
-  border-radius: ${({ theme }) => theme.radii.pill};
-  text-decoration: none;
-  display: inline-block;
-  white-space: nowrap;
-  box-shadow:
-    0 0 16px rgba(255, 149, 0, 0.4),
-    0 2px 8px rgba(0, 0, 0, 0.3);
-  letter-spacing: -0.1px;
-  transition:
-    background 0.18s ease,
-    box-shadow 0.18s ease,
-    transform 0.14s ease;
+const MenuButton = styled.button`
+  display: none;
+  @media (max-width: 996px) { display: grid; }
+  place-items: center;
+  width: 36px;
+  height: 40px;
+  cursor: pointer;
+  border: 0;
+  border-radius: ${({ theme }) => theme.radii.sm};
+  background: transparent;
+  color: ${({ theme }) => theme.colors.navLink};
+  &:hover { color: ${({ theme }) => theme.colors.navActive}; }
+`;
 
-  &:visited {
-    color: ${({ theme }) => theme.colors.night};
-  }
-
-  &:hover {
-    background: ${({ theme }) => theme.colors.amberHi};
-    box-shadow:
-      0 0 28px rgba(255, 149, 0, 0.55),
-      0 2px 8px rgba(0, 0, 0, 0.3);
-    transform: translateY(-1px);
-  }
+const Drawer = styled.dialog`
+  inset: 0 auto 0 0;
+  margin: 0;
+  height: 100%;
+  max-height: none;
+  width: min(360px, 90vw);
+  padding: ${({ theme }) => theme.spacing.md};
+  border: 1px solid ${({ theme }) => theme.colors.navBorder};
+  color: ${({ theme }) => theme.colors.text1};
+  background: ${({ theme }) => theme.colors.dusk};
+  &::backdrop { background: rgba(4, 6, 15, 0.76); }
+  button { margin-left: auto; }
 `;
 
 /* Fixed nav means content clears it with top padding (52px pill + offsets). */
@@ -366,18 +328,32 @@ const FOOTER_COLUMNS = [
 ];
 
 export function Layout() {
+  const explorer = useMatch('/');
+  const drawer = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const desktop = window.matchMedia('(min-width: 997px)');
+    const close = () => drawer.current?.close();
+    desktop.addEventListener('change', close);
+    return () => desktop.removeEventListener('change', close);
+  }, []);
+
   return (
     <Shell>
       <Floater>
         <Pill aria-label="Primary">
           <BrandGroup>
+            <MenuButton type="button" aria-label="Open navigation" aria-haspopup="dialog" onClick={() => drawer.current?.showModal()}>
+              <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.6">
+                <path d="M3 5h18M3 12h18M3 19h18" />
+              </svg>
+            </MenuButton>
             <Brand href="https://foxlight.ai" aria-label="FoxlightAI home">
               <FoxlightMark height={34} />
               FoxlightAI™
             </Brand>
-            <SectionChip to="/" end>
+            <SectionLink to="/" end>
               Benchmarks
-            </SectionChip>
+            </SectionLink>
           </BrandGroup>
           <Links>
             {NAV.map((n) => (
@@ -389,10 +365,22 @@ export function Layout() {
           <NavCta href="https://foxlight.ai/products/skulk">Get Skulk™</NavCta>
         </Pill>
       </Floater>
+      <Drawer ref={drawer} aria-label="Benchmark navigation">
+        <MenuButton type="button" aria-label="Close navigation" onClick={() => drawer.current?.close()}>
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.6">
+            <path d="m5 5 14 14M5 19 19 5" />
+          </svg>
+        </MenuButton>
+        <nav aria-label="Mobile navigation">
+          {NAV.map((n) => (
+            <NavItem key={n.to} to={n.to} end={n.end} onClick={() => drawer.current?.close()}>
+              {n.label}
+            </NavItem>
+          ))}
+        </nav>
+      </Drawer>
       <Main>
-        <PeriodBar>
-          <TimeWindowControl />
-        </PeriodBar>
+        {!explorer && <PeriodBar><TimeWindowControl /></PeriodBar>}
         <Outlet />
       </Main>
       <FooterWrapper>

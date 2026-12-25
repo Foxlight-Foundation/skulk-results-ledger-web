@@ -9,6 +9,7 @@ const Group = styled.div`
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  justify-content: center;
 `;
 
 const Eyebrow = styled.span`
@@ -22,31 +23,25 @@ const Eyebrow = styled.span`
 
 const Segments = styled.div`
   display: inline-flex;
-  border: 1px solid ${({ theme }) => theme.colors.border2};
+  background: ${({ theme }) => theme.colors.secondarySurface};
+  border: 1px solid ${({ theme }) => theme.colors.secondaryBorder};
   border-radius: ${({ theme }) => theme.radii.pill};
-  overflow: hidden;
-  background: ${({ theme }) => theme.colors.moonWash};
+  padding: 3px;
 `;
 
 const Segment = styled.button<{ $active: boolean }>`
-  appearance: none;
   cursor: pointer;
-  border: none;
-  background: ${({ $active, theme }) => ($active ? theme.colors.cyanWash : 'transparent')};
-  color: ${({ $active, theme }) => ($active ? theme.colors.cyan : theme.colors.text2)};
-  font-family: ${({ theme }) => theme.typography.fontFamily.mono};
-  font-size: ${({ theme }) => theme.typography.fontSize.eyebrow};
-  letter-spacing: 0.3px;
-  padding: 4px 11px;
-  transition: background 0.12s ease, color 0.12s ease;
-
-  & + & {
-    border-left: 1px solid ${({ theme }) => theme.colors.border2};
-  }
-
-  &:hover {
-    color: ${({ theme }) => theme.colors.text1};
-  }
+  border: 1px solid ${({ $active, theme }) => $active ? theme.colors.actionBorder : 'transparent'};
+  border-radius: ${({ theme }) => theme.radii.pill};
+  background: ${({ $active, theme }) => $active ? theme.colors.actionSurface : 'transparent'};
+  color: ${({ $active, theme }) => $active ? theme.colors.actionText : theme.colors.text1};
+  box-shadow: ${({ $active, theme }) => $active ? theme.shadows.action : 'none'};
+  font-weight: 680;
+  font-size: 14px;
+  min-height: 36px;
+  padding: 6px 12px;
+  &:hover[aria-pressed='false'] { color: ${({ theme }) => theme.colors.secondaryHover}; }
+  @media (max-width: 480px) { padding: 6px 8px; }
 `;
 
 /**

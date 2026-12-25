@@ -13,14 +13,21 @@ export const Page = styled.div`
   }
 `;
 
-/** Uppercase monospace eyebrow label (the foxlight technical register). */
+/** Display label for page and section introductions. */
 export const Eyebrow = styled.p`
-  font-family: ${({ theme }) => theme.typography.fontFamily.mono};
-  font-size: ${({ theme }) => theme.typography.fontSize.eyebrow};
-  letter-spacing: ${({ theme }) => theme.typography.letterSpacing.eyebrow};
+  font-family: ${({ theme }) => theme.typography.fontFamily.display};
+  font-size: 12px;
+  font-weight: 750;
+  letter-spacing: 0.24em;
+  line-height: 1.55;
   text-transform: uppercase;
-  color: ${({ theme }) => theme.colors.cyan};
+  color: ${({ theme }) => theme.colors.amberHi};
   margin: 0 0 ${({ theme }) => theme.spacing.sm};
+
+  @media (max-width: 760px) {
+    font-size: 11px;
+    letter-spacing: 0.17em;
+  }
 `;
 
 export const SectionTitle = styled.h2`

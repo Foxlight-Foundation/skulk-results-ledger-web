@@ -150,7 +150,7 @@ export function HardwarePage() {
               <tr key={m.slug} onClick={() => navigate(`/model/${m.slug}`)}>
                 <td>
                   <Row $gap="8px">
-                    <strong style={{ color: '#f0ede8' }}>{m.displayName}</strong>
+                    <strong style={{ color: '#f8f8fc' }}>{m.displayName}</strong>
                     <FamilyBadge family={m.family} />
                   </Row>
                 </td>

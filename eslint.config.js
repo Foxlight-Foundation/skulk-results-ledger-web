@@ -16,6 +16,7 @@ const browserGlobals = {
   React: 'readonly',
   HTMLElement: 'readonly',
   HTMLDivElement: 'readonly',
+  HTMLDialogElement: 'readonly',
   HTMLSpanElement: 'readonly',
   SVGSVGElement: 'readonly',
   MediaQueryListEvent: 'readonly',

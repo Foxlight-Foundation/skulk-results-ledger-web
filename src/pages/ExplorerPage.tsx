@@ -2,6 +2,8 @@ import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import styled from 'styled-components';
 
+import { compactAction, primaryAction, secondaryAction } from '../theme/actions';
+import { TimeWindowControl } from '../components/TimeWindowControl';
 import { CaveatList, FamilyBadge, PassRateChip } from '../components/Chip';
 import { SpeedScatter } from '../components/charts/SpeedScatter';
 import { Eyebrow, Muted, Page, Panel, Row } from '../components/primitives';
@@ -14,21 +16,45 @@ import { useWindow } from '../data/useWindow';
 import { isWithinWindow, windowRollup } from '../data/window';
 
 const Hero = styled.header`
-  padding: ${({ theme }) => `${theme.spacing.xl} 0 ${theme.spacing.lg}`};
+  text-align: center;
+  padding-top: calc(clamp(134px, 10.4vw, 175px) - 92px - ${({ theme }) => theme.spacing.xl});
+  @media (max-width: 768px) { padding-top: calc(125px - 78px - ${({ theme }) => theme.spacing.lg}); }
 `;
 
 const Title = styled.h1`
   font-size: ${({ theme }) => theme.typography.fontSize.hero};
-  letter-spacing: ${({ theme }) => theme.typography.letterSpacing.tight};
-  line-height: ${({ theme }) => theme.typography.lineHeight.display};
-  max-width: 16ch;
+  line-height: 1.005;
+  font-weight: 790;
+  letter-spacing: -0.059em;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+  @media (max-width: 760px) {
+    font-size: clamp(40px, 9.7vw, 65px);
+  }
+  margin: ${({ theme }) => theme.spacing.heroTitleMargin};
+
+  em {
+    font-style: normal;
+    color: ${({ theme }) => theme.colors.amberHi};
+    @supports (background-clip: text) {
+      @media (forced-colors: none) {
+        background: ${({ theme }) => theme.colors.heroHighlight};
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        text-shadow: none;
+      }
+    }
+  }
 `;
 
 const Sub = styled.p`
-  color: ${({ theme }) => theme.colors.text2};
-  font-size: ${({ theme }) => theme.typography.fontSize.lg};
-  max-width: 62ch;
-  margin-top: ${({ theme }) => theme.spacing.md};
+  color: ${({ theme }) => theme.colors.heroLead};
+  font-size: clamp(17px, 1.55vw, 22px);
+  line-height: 1.45;
+  text-shadow: ${({ theme }) => theme.shadows.heroLead};
+  text-wrap: balance;
+  max-width: 675px;
+  margin: ${({ theme }) => theme.spacing.heroLeadMargin};
 `;
 
 const Stats = styled.div`
@@ -48,6 +74,8 @@ const Stat = styled(Panel)`
 const StatNum = styled.div`
   font-family: ${({ theme }) => theme.typography.fontFamily.display};
   font-size: 1.9rem;
+  font-weight: 730;
+  letter-spacing: -0.047em;
   color: ${({ theme }) => theme.colors.text1};
 `;
 
@@ -85,18 +113,9 @@ const Search = styled.input`
 `;
 
 const FilterBtn = styled.button<{ $active?: boolean }>`
-  border-radius: ${({ theme }) => theme.radii.pill};
-  padding: 8px 15px;
-  font-size: ${({ theme }) => theme.typography.fontSize.sm};
-  cursor: pointer;
-  border: 1px solid ${({ theme, $active }) => ($active ? theme.colors.borderAmber : theme.colors.border1)};
-  background: ${({ theme, $active }) => ($active ? theme.colors.amberWash : 'transparent')};
-  color: ${({ theme, $active }) => ($active ? theme.colors.amberHi : theme.colors.text2)};
-  transition: all 130ms ease;
-  &:hover {
-    border-color: ${({ theme }) => theme.colors.border2};
-    color: ${({ theme }) => theme.colors.text1};
-  }
+  ${({ $active }) => $active ? primaryAction : secondaryAction}
+  ${compactAction}
+  @media (max-width: 480px) { padding: 8px 12px; }
 `;
 
 const SectionLabel = styled.h2`
@@ -124,7 +143,7 @@ const HardwareSelect = styled.select`
   color: ${({ theme }) => theme.colors.text2};
   font-family: ${({ theme }) => theme.typography.fontFamily.body};
   font-size: ${({ theme }) => theme.typography.fontSize.sm};
-  max-width: 320px;
+  max-width: min(320px, 100%);
   cursor: pointer;
   &:focus {
     outline: none;
@@ -247,7 +266,7 @@ export function ExplorerPage() {
       header: 'Typical tok/s',
       align: 'right',
       sortValue: (m) => m.decodeTpsTypical ?? -1,
-      render: (m) => <strong style={{ color: '#f0ede8' }}>{formatTps(m.decodeTpsTypical)}</strong>,
+      render: (m) => <strong style={{ color: '#f8f8fc' }}>{formatTps(m.decodeTpsTypical)}</strong>,
     },
     {
       key: 'ttft',
@@ -296,11 +315,12 @@ export function ExplorerPage() {
     <Page>
       <Hero>
         <Eyebrow>Skulk™ results ledger</Eyebrow>
-        <Title>Skulk™ performance.</Title>
+        <Title>Skulk™ <em>performance.</em></Title>
         <Sub>
           Every benchmark run across the Foxlight fleet. Throughput is the median of valid samples
           only. Click any point or row for the full run behind it.
         </Sub>
+        <TimeWindowControl />
       </Hero>
 
       <Stats>
@@ -335,7 +355,7 @@ export function ExplorerPage() {
           onChange={(e) => setQuery(e.target.value)}
         />
         {FAMILIES.map((f) => (
-          <FilterBtn key={f} $active={family === f} onClick={() => setFamily(f)}>
+          <FilterBtn key={f} aria-pressed={family === f} $active={family === f} onClick={() => setFamily(f)}>
             {f === 'all' ? 'All engines' : FAMILY_META[f].label}
           </FilterBtn>
         ))}
